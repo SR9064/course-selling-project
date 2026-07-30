@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>Courses</title></head>
+<body>
+  <h1>Courses</h1>
+  <div id="courses"></div>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/v1/course/preview');
+      const data = await res.json();
+      const el = document.getElementById('courses');
+      if(data.courses && data.courses.length) {
+        el.innerHTML = data.courses.map(c => `
+          <div>
+            <h3>${c.title}</h3>
+            <p>${c.description}</p>
+            <img src="${c.imageUrl}" width="200" />
+            <p>Price: ${c.price}</p>
+            <button onclick="buy('${c._id}')">Buy</button>
+          </div>
+        `).join('');
+      } else el.innerHTML = '<p>No courses</p>';
+    }
+
+    async function buy(courseId) {
+      const token = localStorage.getItem('userToken');
+      if(!token) return alert('Please login first');
+      const res = await fetch('/api/v1/course/purchase', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ courseId })
+      });
+      const data = await res.json();
+      alert(data.message || 'Done');
+    }
+
+    load();
+  </script>
+</body>
+</html>
