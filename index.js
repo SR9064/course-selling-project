@@ -15,7 +15,7 @@ const app = express();
 // ✅ FIXED CORS — allows frontend (React at port 5173)
 app.use(
   cors({
-    origin: "http://localhost:5173", // your Vite frontend
+        origin: ["http://localhost:5173", "https://your-vercel-app.vercel.app"],
     credentials: true, // allow cookies / tokens
   })
 );
@@ -45,9 +45,10 @@ async function main() {
     await mongoose.connect(process.env.MONGO_URL);
     console.log("MongoDB connected successfully");
 
-    app.listen(3000, () => {
-      console.log("🚀 Server running on http://localhost:3000");
-    });
+    const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
   } catch (err) {
     console.error("MongoDB connection error:", err);
     process.exit(1);

@@ -22,7 +22,7 @@ const AdminSignup = () => {
     setError("");
 
     try {
-      await axios.post("http://localhost:3000/api/v1/admin/signup", formData);
+      await axios.post("https://course-selling-project-1.onrender.com/api/v1/admin/signup", formData);
       navigate("/admin/login");
     } catch (err) {
       setError(err.response?.data?.message || "Signup failed");

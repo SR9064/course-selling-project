@@ -13,7 +13,7 @@ const AdminLogin = () => {
     setError("");
 
     try {
-      const response = await axios.post("http://localhost:3000/api/v1/admin/login", {
+      const response = await axios.post("https://course-selling-project-1.onrender.com/api/v1/admin/login", {
         email,
         password,
       });
