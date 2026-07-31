@@ -15,7 +15,7 @@ const app = express();
 // ✅ FIXED CORS — allows frontend (React at port 5173)
 app.use(
   cors({
-        origin: ["http://localhost:5173", "https://your-vercel-app.vercel.app"],
+        origin: ["http://localhost:5173", "https://course-selling-webapp.netlify.app/"],
     credentials: true, // allow cookies / tokens
   })
 );
