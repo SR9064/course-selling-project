@@ -43,24 +43,26 @@ A full-stack MERN application for browsing, purchasing, and managing online cour
 ---
 
 ## Project Structure
-course-selling-project/
-├── index.js # Express app entry point
-├── db.js # Mongoose schemas (User, Admin, Course, Purchase)
-├── config.js # Environment variable exports
-├── middleware/
-│ ├── admin.js # Admin + super-admin auth middleware
-│ └── user.js # User auth middleware
-├── routes/
-│ ├── admin.js # Admin auth, staff management, course CRUD
-│ ├── course.js # Public course listing + purchase
-│ └── user.js # User auth, purchases, profile
-└── frontend/
-└── src/
-├── admin/ # Admin dashboard, course create/update, staff management
-├── components/ # User-facing pages (Home, Courses, Buy, Login, etc.)
-├── pages/ # Profile page
-└── utils/ # Shared API config
 
+```
+course-selling-project/
+├── index.js
+├── db.js
+├── config.js
+├── middleware/
+│   ├── admin.js
+│   └── user.js
+├── routes/
+│   ├── admin.js
+│   ├── course.js
+│   └── user.js
+└── frontend/
+    └── src/
+        ├── admin/
+        ├── components/
+        ├── pages/
+        └── utils/
+```
 
 ---
 
@@ -71,17 +73,20 @@ course-selling-project/
 - A MongoDB Atlas account (free tier works)
 
 ### 1. Clone the repo
+
 ```bash
 git clone https://github.com/SR9064/course-selling-project.git
 cd course-selling-project
 ```
 
 ### 2. Backend setup
+
 ```bash
 npm install
 ```
 
 Create a `.env` file in the project root:
+
 ```env
 MONGO_URL=your_mongodb_atlas_connection_string
 JWT_USER_PASSWORD=your_random_secret
@@ -90,17 +95,21 @@ ADMIN_SIGNUP_SECRET=your_admin_invite_code
 ```
 
 Run the backend:
+
 ```bash
 npm run dev
 ```
+
 Server runs at `http://localhost:3000`
 
 ### 3. Frontend setup
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
 App runs at `http://localhost:5173`
 
 ---
@@ -130,5 +139,3 @@ App runs at `http://localhost:5173`
 ## Author
 
 Saheli — built as a full-stack learning project covering authentication, role-based authorization, REST API design, and production deployment.
-
-A few notes on using this well:
